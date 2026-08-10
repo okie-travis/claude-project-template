@@ -1,0 +1,96 @@
+# Claude project template
+
+Config for running Claude Chat, Claude Cowork, and Claude Code as one
+pipeline instead of three disconnected tools. See `EXAMPLE-PLAYBOOK.md`
+(shared alongside this template) for the full walkthrough — this README is
+just setup.
+
+## What's in here
+
+```
+templates/
+  generic/CLAUDE.md                # Language-agnostic template — fill in yourself
+  typescript/CLAUDE.md             # Pre-filled variant for TypeScript projects
+  python/CLAUDE.md                 # Pre-filled variant for Python projects
+.mcp.json.example                  # Example MCP server config (GitHub)
+.claude/
+  settings.json                    # Wires up the two hooks below
+  hooks/
+    protect-files.sh               # Blocks edits to .env, lockfiles, .git/, keys
+    format-file.sh                 # Runs a formatter after Claude edits a file
+  agents/
+    code-reviewer.md               # Reviews diffs before a PR
+    debugger.md                    # Root-cause debugging
+    test-writer.md                 # Writes tests matching your conventions
+    security-reviewer.md           # Read-only security pass on sensitive changes
+  skills/
+    spec-kickoff/SKILL.md          # Turns a Chat/Cowork spec into a plan + task list
+    release-notes/SKILL.md         # Drafts a changelog entry from git history
+docs/
+  chat-project-instructions.md     # Paste-in text for a Claude Chat project
+  cowork-project-setup.md          # Setup guide for a Cowork project
+  knowledge-base/                  # Fill-in-and-upload docs for the Chat project
+  specs/                           # Where feature specs (and CURRENT.md) live
+```
+
+## Install it in a repo
+
+Pick **one** `CLAUDE.md` — the generic template, or a pre-filled variant if
+your stack has one — and copy it in as `CLAUDE.md`. Don't copy both.
+
+```bash
+# macOS / Linux — from your repo root. Swap "generic" for "typescript",
+# "python", or another variant if one matches your stack.
+cp /path/to/template/templates/generic/CLAUDE.md ./CLAUDE.md
+cp -r /path/to/template/.claude /path/to/template/.mcp.json.example /path/to/template/docs .
+chmod +x .claude/hooks/*.sh
+mv .mcp.json.example .mcp.json   # then fill in real values, or delete if unused
+```
+
+```powershell
+# Windows (PowerShell) — from your repo root. Swap "generic" for
+# "typescript", "python", or another variant if one matches your stack.
+Copy-Item C:\path\to\template\templates\generic\CLAUDE.md .\CLAUDE.md
+Copy-Item -Recurse C:\path\to\template\.claude .
+Copy-Item C:\path\to\template\.mcp.json.example .
+Copy-Item -Recurse C:\path\to\template\docs .
+Move-Item .mcp.json.example .mcp.json   # then fill in real values, or delete if unused
+```
+
+The two hook scripts (`protect-files.sh`, `format-file.sh`) are bash scripts.
+Claude Code on Windows runs them through Git Bash if it's installed, which is
+also one of Claude Code's own prerequisites on Windows — no extra `chmod`
+step needed there, since Windows doesn't use the executable bit. If you'd
+rather have native PowerShell (`.ps1`) versions of the hooks instead of
+relying on Git Bash, ask and I'll write those.
+
+Then:
+
+1. Fill in whatever placeholders remain in `CLAUDE.md` (tech stack, commands,
+   code style) — the generic template needs all of them; a pre-filled
+   variant like `templates/typescript/CLAUDE.md` or
+   `templates/python/CLAUDE.md` needs only the project overview and a
+   couple of stack specifics.
+2. Delete or adjust anything in `format-file.sh` / `protect-files.sh` that
+   doesn't match your stack — these are starting points, not universal
+   defaults. `format-file.sh` already handles JS/TS, Python (Ruff, falling
+   back to Black), Go, and Rust.
+3. Commit `.claude/` and `CLAUDE.md` to version control so your team gets the
+   same setup.
+4. `jq` is required by the hook scripts. Install it if you don't have it:
+   `brew install jq` (macOS), `apt-get install jq` (Debian/Ubuntu), or
+   `winget install jqlang.jq` (Windows).
+5. Create `docs/releases/` (empty is fine — `/release-notes` writes into it).
+   `docs/specs/` already exists with an example spec — see below.
+6. Follow `docs/chat-project-instructions.md` to set up the Claude Chat
+   project, and `docs/cowork-project-setup.md` for the Cowork project.
+
+## Quick check that it's working
+
+- Open the repo in Claude Code (or VS Code with the Claude Code extension)
+  and run `/agents` — you should see the four custom subagents listed.
+- Type `/spec-kickoff` — it should prompt for a spec file.
+- Edit a `.env` file and ask Claude to add a line to it — it should refuse,
+  citing the hook.
+- Run `/release-notes` in a repo with a few commits — it should write a draft
+  to `docs/releases/`.
