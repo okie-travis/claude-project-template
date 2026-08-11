@@ -35,6 +35,7 @@ docs/
   github-access-setup.md           # Full path to working GitHub access for Claude Code
   commit-and-pr-guidelines.md      # Commit message format (Conventional Commits) and PR conventions
   minimum-requirements.md          # The bare-minimum connectors/plugins actually needed
+  workflow-diagram.html            # Visual diagram of the Chat -> Cowork -> Code loop — open in a browser
   knowledge-base/                  # Fill-in-and-upload docs for the Chat project
   specs/                           # Where feature specs (and CURRENT.md) live
 ```

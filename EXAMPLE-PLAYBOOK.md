@@ -18,6 +18,11 @@ conversations you re-explain each time.
               (release notes → stakeholder update)
 ```
 
+A more detailed, visual version of this same loop — the file handoffs drawn
+explicitly, plus what's optional versus the default path — is in
+`docs/workflow-diagram.html`. Open it directly in a browser (it's a
+self-contained file, no server needed).
+
 Each surface is good at a different kind of work, and they don't share memory
 with each other automatically — you have to deliberately hand context across.
 The three handoffs are:
