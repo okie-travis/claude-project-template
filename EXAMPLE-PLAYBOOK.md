@@ -37,7 +37,7 @@ Everything below assumes you've installed it — see `README.md` if not.
 | Surface | Runs where | Best for | Not for |
 |---|---|---|---|
 | **Claude Chat** | claude.ai / app, in a Project | Ideation, requirements, PRDs, architecture decisions, anything that benefits from a standing knowledge base and no file access | Editing real files, running code |
-| **Claude Cowork** | Claude Desktop (also web/mobile via the desktop app), same agentic engine as Claude Code, no terminal | Multi-step work on real local files that isn't code: research docs, spreadsheets, slide decks, reorganizing `docs/`, scheduled recurring reports | Writing or editing application code |
+| **Claude Cowork** | Claude Desktop (macOS/Windows) for Cowork *projects*; general Cowork sessions may also follow you to web/mobile, same agentic engine as Claude Code, no terminal | Multi-step work on real local files that isn't code: research docs, spreadsheets, slide decks, reorganizing `docs/`, scheduled recurring reports | Writing or editing application code |
 | **Claude Code** | Terminal, VS Code extension, Desktop | The actual implementation: reading/writing code, running tests, git, subagents, hooks, MCP-backed tools | Long-form writing, non-code deliverables (it *can*, but Cowork is built for this and won't burn your coding context) |
 
 This is a real distinction, not a licensing one: Cowork can technically touch
@@ -218,11 +218,13 @@ for any request, not just ones with a saved spec file.
 - Add a project skill per package in a monorepo (`packages/api/.claude/skills/`)
   if different parts of the codebase need different conventions — Claude Code
   loads these automatically once you're working in that subdirectory.
-- If your org uses Claude Code's plugin marketplace, `engineering:code-review`,
-  `engineering:documentation`, `engineering:architecture`, `engineering:debug`,
-  `engineering:testing-strategy`, and `engineering:tech-debt` (all visible
-  under Cowork/Chat's plugin catalog for this account) cover a lot of the same
-  ground as the custom subagents here, with a broader scope than one repo —
-  reach for those for cross-project or non-code engineering work, and keep the
-  repo-specific subagents in this template for anything that needs to know *this*
-  codebase's conventions.
+- If your claude.ai account's Customize plugin catalog includes
+  `engineering:code-review`, `engineering:documentation`,
+  `engineering:architecture`, `engineering:debug`,
+  `engineering:testing-strategy`, and `engineering:tech-debt` — these are
+  Chat/Cowork-side plugins, not part of Claude Code's own plugin system, so
+  check availability separately for each surface as noted above — they
+  cover a lot of the same ground as the custom subagents here, with a
+  broader scope than one repo. Reach for those for cross-project or non-code
+  engineering work, and keep the repo-specific subagents in this template
+  for anything that needs to know *this* codebase's conventions.

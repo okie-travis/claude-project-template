@@ -106,6 +106,17 @@ wastes a turn.
 - Prefer subagents for anything that would flood this conversation with
   build logs, test output, or file dumps you won't need again.
 
+## Commit & PR conventions
+
+- Commit subjects follow Conventional Commits: `<type>: <summary>`,
+  imperative mood, no trailing period — `feat:`, `fix:`, `docs:`,
+  `refactor:`, `test:`, `chore:`, `build:`, `ci:`, `perf:`, `revert:`. One
+  logical change per commit.
+- PRs stay small and focused, use a Summary / Changes / Test plan
+  description, and pass CI before requesting review.
+- Full conventions (scopes, breaking-change footers, PR description shape,
+  merge strategy) are in `docs/commit-and-pr-guidelines.md`.
+
 ## Related resources
 
 - `.claude/agents/` — code-reviewer, debugger, test-writer, security-reviewer
@@ -114,3 +125,6 @@ wastes a turn.
 - `docs/knowledge-base/` — product one-pager, style guide, architecture
   overview (uploaded to the Chat project, kept here as the source copy)
 - `docs/chat-project-instructions.md`, `docs/cowork-project-setup.md`
+- `docs/github-access-setup.md` — how Claude Code's GitHub access is set up
+- `docs/commit-and-pr-guidelines.md` — commit message format and PR conventions
+- `docs/minimum-requirements.md` — bare-minimum connectors/plugins actually needed

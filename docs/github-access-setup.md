@@ -53,6 +53,7 @@ Concretely:
   ```powershell
   if ($env:GITHUB_TOKEN) { "SET - length: " + $env:GITHUB_TOKEN.Length } else { "NOT SET" }
   ```
+
 ### 3. Wire it into the repo, and protect it
 
 ```bash
@@ -85,6 +86,7 @@ claude mcp list
 Look for a `github` entry showing **Connected**. If nothing shows up at all,
 you're likely running the command from the wrong directory — `claude mcp
 list` only reads a project's `.mcp.json` from the current working directory.
+
 To sanity-check the token itself, independent of Claude Code entirely:
 
 ```powershell
