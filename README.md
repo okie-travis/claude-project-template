@@ -92,9 +92,12 @@ Then:
    template already excludes `.mcp.json` — if you're merging into a repo
    that has its own `.gitignore`, confirm `.mcp.json` is in it before your
    first commit, not after.
-4. `jq` is required by the hook scripts. Install it if you don't have it:
-   `brew install jq` (macOS), `apt-get install jq` (Debian/Ubuntu), or
-   `winget install jqlang.jq` (Windows).
+4. `jq` is recommended for the hook scripts — install it with `brew install
+   jq` (macOS), `apt-get install jq` (Debian/Ubuntu), or `winget install
+   jqlang.jq` (Windows). Both hooks fall back to a plain-text extraction if
+   `jq` isn't found, so they still work without it, but `jq` parses the
+   hook's JSON input correctly in edge cases (e.g. a path containing a
+   literal quote character) that the fallback doesn't handle.
 5. Create `docs/releases/` (empty is fine — `/release-notes` writes into it).
    `docs/specs/` already exists with an example spec — see
    `EXAMPLE-PLAYBOOK.md` for how it's used.

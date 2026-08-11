@@ -2,6 +2,12 @@
 # in place of ${GITHUB_TOKEN} if hardcoded rather than using an env var.
 .mcp.json
 
+# Secrets — the protect-files hook also blocks edits to these, but that's a
+# safety net for Claude specifically, not a substitute for keeping them out
+# of git entirely.
+.env
+.env.*
+
 # OS/editor cruft
 .DS_Store
 Thumbs.db
