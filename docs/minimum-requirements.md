@@ -61,6 +61,16 @@ Claude Code actually reads (`CLAUDE.md`, `.claude/skills/`,
 `.claude/agents/`), so their absence changes nothing about whether this
 template works.
 
+**Desktop Commander (optional, Cowork-side):** an MCP server for Claude
+Desktop, separate from anything in Customize — it gives Cowork real
+shell/terminal access, which Cowork otherwise doesn't have (see the surface
+comparison in `EXAMPLE-PLAYBOOK.md`: "Claude Cowork ... no terminal"). Not
+required for this template's loop — every Cowork task in
+`cowork-project-setup.md` works through Cowork's native file access alone,
+with no terminal involved. Install it only if you specifically want Cowork
+able to run shell commands; once it's installed, "Cowork can't run code"
+is no longer strictly true on that machine.
+
 ## What to explicitly avoid
 
 Neither of these is a shortcut. Both are dead ends, confirmed the hard way:
