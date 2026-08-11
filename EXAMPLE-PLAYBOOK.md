@@ -170,11 +170,30 @@ enabled), and whatever you give a subagent via its `memory` field. None of
 these read each other. The spec file in `docs/specs/` is the one thing all
 three can actually see, which is why it's the backbone of this setup.
 
-**MCP connectors work across all three**, but are configured separately in
-each: `.mcp.json` for Code, Customize → Connectors for Chat/Cowork. `.mcp.json.example`
-in this template shows GitHub's official remote server, which is useful in Code
-for reading issues/PRs; adding the same GitHub connector in Chat/Cowork's
-Customize panel gives them the same context without duplicating config.
+**There's no live channel between surfaces — everything is files on disk.**
+"Handoff" in this doc is shorthand, not a real connection: a spec gets
+*saved as a file*, and a human (or an explicit prompt) tells the next
+surface to go read it. Claude Code does have a real feature for one session
+to message another directly (`SendMessage`/`ListAgents`, `/list-agents`) —
+but that's Code-to-Code only, between two running Claude Code sessions, and
+isn't something Chat or Cowork can use to reach into a Claude Code session.
+If something seems like it should "just sync" between surfaces and doesn't,
+this is almost always why.
+
+**MCP connectors are configured separately for each surface**, and
+availability isn't guaranteed to match across them: `.mcp.json` for Code,
+Customize → Connectors for Chat/Cowork. Don't assume a connector that works
+in one is available in another — some accounts have no GitHub connector at
+all in Customize, and plugin-bundled connectors in particular may not be
+listed anywhere you can authorize them. See `docs/github-access-setup.md`
+for the full path that actually works for Code, including which paths to
+skip.
+
+**Before committing `.mcp.json` (or any MCP config with credentials),
+confirm it's in `.gitignore`.** This template's `.gitignore` already covers
+it, but if you're merging into an existing repo with its own `.gitignore`,
+check it explicitly — a config file with no guardrail against a future
+hardcoded token is a risk worth closing before it matters, not after.
 
 **Permissions matter more in Cowork than you'd expect.** Cowork can read your
 files, browse the web, and run code with real effects. Review what a task

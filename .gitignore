@@ -1,0 +1,7 @@
+# Local MCP config — machine-specific, and may contain tokens directly
+# in place of ${GITHUB_TOKEN} if hardcoded rather than using an env var.
+.mcp.json
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
