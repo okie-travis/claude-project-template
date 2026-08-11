@@ -6,8 +6,17 @@ disable-model-invocation: true
 
 ## Recent history
 
-- Commits since the last tag: !`git log $(git describe --tags --abbrev=0 2>/dev/null)..HEAD --oneline 2>/dev/null || git log -20 --oneline`
-- Changed files: !`git diff $(git describe --tags --abbrev=0 2>/dev/null)..HEAD --name-only 2>/dev/null || git diff HEAD~20..HEAD --name-only`
+<!-- `git describe ... || git log -20` looks like a tag-or-fallback, but it
+isn't one: with no tags yet, `$(git describe ...)` just substitutes to an
+empty string, making the range `..HEAD` — which git accepts as a valid
+(empty-on-the-left) range instead of erroring, so the `||` fallback never
+fires and both lines below would silently return nothing on any untagged
+repo, which is every fresh project this template targets. Falling back to
+the repo's root commit instead of a fixed `HEAD~20` also avoids the same
+range erroring outright on any repo with fewer than 20 commits. -->
+
+- Commits since the last tag: !`tag=$(git describe --tags --abbrev=0 2>/dev/null); range="${tag:-$(git rev-list --max-parents=0 HEAD | tail -1)}..HEAD"; git log "$range" --oneline`
+- Changed files: !`tag=$(git describe --tags --abbrev=0 2>/dev/null); range="${tag:-$(git rev-list --max-parents=0 HEAD | tail -1)}..HEAD"; git diff "$range" --name-only`
 
 ## Instructions
 

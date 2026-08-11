@@ -3,7 +3,15 @@
 # Add/remove patterns to fit this repo.
 
 INPUT=$(cat)
-FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+# jq is the documented dependency, but this hook is a safety check — it must
+# not silently allow everything through just because jq isn't installed on
+# this machine. Fall back to a plain-text extraction of file_path so the
+# block still works either way.
+if command -v jq >/dev/null 2>&1; then
+  FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+else
+  FILE_PATH=$(echo "$INPUT" | grep -o '"file_path"[[:space:]]*:[[:space:]]*"[^"]*"' | head -1 | sed -E 's/.*:[[:space:]]*"(.*)"$/\1/')
+fi
 
 # Normalize Windows path separators so the patterns below match.
 FILE_PATH="${FILE_PATH//\\//}"

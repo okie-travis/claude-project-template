@@ -24,8 +24,10 @@ doc exists because that distinction got lost more than once tonight.
 ### Claude Code
 - Node.js and the Claude Code CLI (or its VS Code extension) — Claude Code's
   own baseline requirement, not specific to this template.
-- `jq` — required by `.claude/hooks/protect-files.sh` and
-  `format-file.sh`.
+- `jq` — recommended, not strictly required: `.claude/hooks/protect-files.sh`
+  and `format-file.sh` both fall back to a plain-text extraction if `jq`
+  isn't installed, but `jq` handles edge cases (e.g. a path containing a
+  literal quote) the fallback doesn't.
 - Git Bash, if you're on Windows — the two hook scripts are bash, and
   Claude Code runs them through Git Bash, which is also one of Claude
   Code's own Windows prerequisites.
@@ -59,6 +61,16 @@ Claude Code actually reads (`CLAUDE.md`, `.claude/skills/`,
 `.claude/agents/`), so their absence changes nothing about whether this
 template works.
 
+**Desktop Commander (optional, Cowork-side):** an MCP server for Claude
+Desktop, separate from anything in Customize — it gives Cowork real
+shell/terminal access, which Cowork otherwise doesn't have (see the surface
+comparison in `EXAMPLE-PLAYBOOK.md`: "Claude Cowork ... no terminal"). Not
+required for this template's loop — every Cowork task in
+`cowork-project-setup.md` works through Cowork's native file access alone,
+with no terminal involved. Install it only if you specifically want Cowork
+able to run shell commands; once it's installed, "Cowork can't run code"
+is no longer strictly true on that machine.
+
 ## What to explicitly avoid
 
 Neither of these is a shortcut. Both are dead ends, confirmed the hard way:
@@ -76,5 +88,6 @@ If either of these looks like it might be a requirement, it isn't — go to
 
 ## One line
 
-Chat: a Project. Cowork: a paid plan and Claude Desktop. Code: `jq`, Git
-Bash on Windows, and a PAT in `.mcp.json`. That's the entire required list.
+Chat: a Project. Cowork: a paid plan and Claude Desktop. Code: Git Bash on
+Windows and a PAT in `.mcp.json` (`jq` is recommended, not required). That's
+the entire required list.
