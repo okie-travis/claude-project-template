@@ -126,3 +126,4 @@ wastes a turn.
   overview (uploaded to the Chat project, kept here as the source copy)
 - `docs/chat-project-instructions.md`, `docs/cowork-project-setup.md`
 - `docs/commit-and-pr-guidelines.md` — commit message format and PR conventions
+- `docs/workflow-diagram.html` — visual diagram of the Chat → Cowork → Code loop
