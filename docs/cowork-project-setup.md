@@ -4,15 +4,42 @@ Cowork is the desktop app's agentic workspace: same engine as Claude Code, no
 terminal, and it works directly on local files. Use it for the work around
 the code — not the code itself.
 
+Two different things share the word "Cowork," worth keeping straight:
+
+- **The Chat/Cowork toggle** — a per-conversation mode switch in the message
+  box, available anywhere, no setup required. This is what "select Cowork,
+  then describe your task" in Anthropic's docs refers to.
+- **Cowork projects** (this doc) — a separate, persistent workspace tied to
+  a local folder, with its own instructions, scheduled tasks, and memory.
+  You create these deliberately, once, the same way you'd set up the Chat
+  project.
+
+## Requirements
+
+- Latest version of Claude Desktop (macOS, or Windows x64 — Windows arm64
+  isn't supported)
+- A paid plan (Pro, Max, Team, or Enterprise)
+- **If you're on Team or Enterprise:** Cowork projects don't support project
+  sharing yet. Each project is personal and lives on the machine that
+  created it — not something you hand to teammates the way you would a
+  shared Chat project.
+
 ## Set it up
 
-1. Open Claude Desktop → find the message box → select **Cowork**.
-2. Create a new Cowork project (folder icon / "Organize your tasks with
-   projects"). Point it at a folder — either the repo itself, or a sibling
-   `handoff/` folder if you'd rather keep Cowork's outputs out of the repo.
-3. Add **Context**: link the "[Product] — Product & Planning" Chat project so
-   Cowork sees the same specs and instructions.
-4. Add **Instructions** (paste this in, adjust as needed):
+1. In Claude Desktop, switch the message box to **Cowork**.
+2. Find **Projects** in the left navigation panel and click **+**. You get
+   three options:
+   - **Import from a Claude project** — search for your
+     "[Product] — Product & Planning" Chat project, select it, name the new
+     Cowork project, and choose where to save it on your computer. This
+     transfers that project's files and instructions automatically — the
+     easiest path if you already set up the Chat project.
+   - **Use an existing folder on your computer** — point it straight at the
+     repo (or a sibling `handoff/` folder), then add instructions and files
+     yourself.
+   - **Start from scratch** — a new folder with instructions and files, if
+     neither of the above fits.
+3. Add **Instructions** (paste this in, adjust as needed):
 
    ```
    You support the [Product] team with research, documents, and project
@@ -28,9 +55,23 @@ the code — not the code itself.
    that, say so and suggest it go to Claude Code instead.
    ```
 
-5. Optional: set up a **scheduled task**, e.g. "every Monday at 9am, read
-   `docs/releases/*.md` for anything new since last week and draft a status
-   update for the team channel."
+4. Optional: set up a **scheduled task** — type `/schedule` in any Cowork
+   task, or click **Scheduled** in the left sidebar. E.g. "every Monday at
+   9am, read `docs/releases/*.md` for anything new since last week and draft
+   a status update for the team channel."
+
+Separately, **Settings → Cowork → Global instructions** applies to *every*
+Cowork session on your account, not just this project — useful for
+standing preferences (tone, output format) that shouldn't be repeated in
+every project's instructions.
+
+## What's included in a project, and its limits
+
+Each Cowork project has its own instructions, scheduled tasks, context (a
+local folder, a linked Chat project, or a pasted URL), and memory scoped to
+that project — what one project learns doesn't leak into another. Projects
+are desktop-only and stored locally; there's currently no cloud sync for
+project data, so it won't appear on web or mobile.
 
 ## Skills and plugins in Cowork
 
